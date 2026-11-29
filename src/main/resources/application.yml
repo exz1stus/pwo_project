@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: pwo-project
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/pwo}
+    username: ${DB_USER:pwo}
+    password: ${DB_PASSWORD:pwo}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
