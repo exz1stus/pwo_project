@@ -32,6 +32,12 @@ public class GlobalExceptionHandler {
         return ApiError.of(HttpStatus.CONFLICT.value(), exception.getMessage());
     }
 
+    @ExceptionHandler(InvalidRequestException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public ApiError handleInvalidRequest(InvalidRequestException exception) {
+        return ApiError.of(HttpStatus.BAD_REQUEST.value(), exception.getMessage());
+    }
+
     @ExceptionHandler(DataIntegrityViolationException.class)
     @ResponseStatus(HttpStatus.CONFLICT)
     public ApiError handleDataIntegrityViolation(DataIntegrityViolationException exception) {
