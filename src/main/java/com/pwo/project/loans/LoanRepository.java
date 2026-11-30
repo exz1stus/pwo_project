@@ -12,4 +12,6 @@ public interface LoanRepository extends JpaRepository<Loan, Long> {
     List<Loan> findByBookId(Long bookId);
 
     long countByBookIdAndReturnDateIsNull(Long bookId);
+
+    long countByBookIdAndReturnDateIsNullAndIdNot(Long bookId, Long id);
 }
