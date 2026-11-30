@@ -60,3 +60,61 @@ Content-Type: application/json
 
 ### delete book
 DELETE {{baseUrl}}/api/books/1
+
+### create loan
+POST {{baseUrl}}/api/loans
+Content-Type: application/json
+
+{
+  "bookId": 1,
+  "readerName": "Jan Kowalski",
+  "readerEmail": "jan@example.com",
+  "loanDate": "2026-12-01",
+  "dueDate": "2026-12-15"
+}
+
+### create loan - invalid body
+POST {{baseUrl}}/api/loans
+Content-Type: application/json
+
+{
+  "readerName": "",
+  "readerEmail": "not-an-email"
+}
+
+### create loan - due date before loan date
+POST {{baseUrl}}/api/loans
+Content-Type: application/json
+
+{
+  "bookId": 1,
+  "readerName": "Jan Kowalski",
+  "readerEmail": "jan@example.com",
+  "loanDate": "2026-12-15",
+  "dueDate": "2026-12-01"
+}
+
+### list loans
+GET {{baseUrl}}/api/loans
+
+### list loans by book
+GET {{baseUrl}}/api/loans?bookId=1
+
+### get loan
+GET {{baseUrl}}/api/loans/1
+
+### return loan
+PUT {{baseUrl}}/api/loans/1
+Content-Type: application/json
+
+{
+  "bookId": 1,
+  "readerName": "Jan Kowalski",
+  "readerEmail": "jan@example.com",
+  "loanDate": "2026-12-01",
+  "dueDate": "2026-12-15",
+  "returnDate": "2026-12-10"
+}
+
+### delete loan
+DELETE {{baseUrl}}/api/loans/1
