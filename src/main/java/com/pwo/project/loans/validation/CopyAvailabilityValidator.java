@@ -4,6 +4,7 @@ import com.pwo.project.books.api.BookInfo;
 import com.pwo.project.common.BusinessRuleException;
 import com.pwo.project.loans.LoanRepository;
 import com.pwo.project.loans.dto.LoanRequest;
+import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
 /**
@@ -12,6 +13,7 @@ import org.springframework.stereotype.Component;
  * @author s101747-pl
  */
 @Component
+@Order(2)
 public class CopyAvailabilityValidator implements LoanValidator {
 
     private final LoanRepository loanRepository;
