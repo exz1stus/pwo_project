@@ -1,5 +1,6 @@
 package com.pwo.project.common;
 
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -29,6 +30,12 @@ public class GlobalExceptionHandler {
     @ResponseStatus(HttpStatus.CONFLICT)
     public ApiError handleBusinessRule(BusinessRuleException exception) {
         return ApiError.of(HttpStatus.CONFLICT.value(), exception.getMessage());
+    }
+
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    @ResponseStatus(HttpStatus.CONFLICT)
+    public ApiError handleDataIntegrityViolation(DataIntegrityViolationException exception) {
+        return ApiError.of(HttpStatus.CONFLICT.value(), "Operation violates a data integrity constraint");
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
