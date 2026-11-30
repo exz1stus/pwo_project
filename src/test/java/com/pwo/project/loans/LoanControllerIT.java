@@ -73,6 +73,17 @@ class LoanControllerIT {
     }
 
     @Test
+    void shouldReportInvalidDatesBeforeMissingCopies() throws Exception {
+        long bookId = createBook("9780261103344", 1);
+        saveActiveLoan(bookId);
+
+        mockMvc.perform(post("/api/loans")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json(bookId, "2026-12-15", "2026-12-01", null)))
+                .andExpect(status().isBadRequest());
+    }
+
+    @Test
     void shouldReturnNotFoundForMissingBook() throws Exception {
         mockMvc.perform(post("/api/loans")
                         .contentType(MediaType.APPLICATION_JSON)

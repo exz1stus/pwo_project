@@ -3,12 +3,16 @@ package com.pwo.project.loans.validation;
 import com.pwo.project.books.api.BookInfo;
 import com.pwo.project.common.InvalidRequestException;
 import com.pwo.project.loans.dto.LoanRequest;
+import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
 /**
+ * Runs first: inconsistent request data is reported before any business rule.
+ *
  * @author s101747-pl
  */
 @Component
+@Order(1)
 public class DateOrderValidator implements LoanValidator {
 
     @Override
