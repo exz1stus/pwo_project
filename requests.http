@@ -1,0 +1,62 @@
+@baseUrl = http://localhost:8080
+
+### create book
+POST {{baseUrl}}/api/books
+Content-Type: application/json
+
+{
+  "title": "The Hobbit",
+  "author": "J.R.R. Tolkien",
+  "isbn": "9780261103344",
+  "publicationYear": 1937,
+  "totalCopies": 2
+}
+
+### create book - invalid body
+POST {{baseUrl}}/api/books
+Content-Type: application/json
+
+{
+  "title": "",
+  "author": "J.R.R. Tolkien",
+  "isbn": "123",
+  "totalCopies": -1
+}
+
+### create book - duplicate isbn
+POST {{baseUrl}}/api/books
+Content-Type: application/json
+
+{
+  "title": "The Hobbit",
+  "author": "J.R.R. Tolkien",
+  "isbn": "9780261103344",
+  "totalCopies": 1
+}
+
+### list books
+GET {{baseUrl}}/api/books
+
+### list books by title
+GET {{baseUrl}}/api/books?title=hob
+
+### get book
+GET {{baseUrl}}/api/books/1
+
+### get missing book
+GET {{baseUrl}}/api/books/999
+
+### update book
+PUT {{baseUrl}}/api/books/1
+Content-Type: application/json
+
+{
+  "title": "The Hobbit, or There and Back Again",
+  "author": "J.R.R. Tolkien",
+  "isbn": "9780261103344",
+  "publicationYear": 1937,
+  "totalCopies": 3
+}
+
+### delete book
+DELETE {{baseUrl}}/api/books/1
